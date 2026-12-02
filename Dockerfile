@@ -3,5 +3,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg && rm -r
 WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -U -r requirements.txt
-COPY bot.py .
+COPY bot.py safety.py fetch_worker.py .
+RUN useradd -m app
+USER app
 CMD ["python", "bot.py"]
