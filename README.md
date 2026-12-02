@@ -1,7 +1,11 @@
-# Deploy on Render (free, no card)
-1. Make a free GitHub account, create a new repo, upload these 4 files (bot.py, requirements.txt, Dockerfile, README.md).
-2. In Telegram open @BotFather, send /newbot, pick name/username, copy the token. Keep it private.
-3. Sign up at render.com with GitHub. New + > Web Service > pick the repo > Language: Docker > Instance type: Free.
-4. Environment variables: BOT_TOKEN = (token), WEBHOOK_SECRET = any random string.
-5. Deploy. When it is live, open your bot in Telegram and send a video link.
-Notes: free service sleeps after ~15 min idle, first message after sleep takes ~1 min. Redeploy now and then to update yt-dlp.
+# Video downloader bot (private)
+Only approved Telegram IDs can use it. Sites: Instagram, Facebook, TikTok, X.
+
+Environment variables (set in Render, never in the repo):
+- BOT_TOKEN: from @BotFather
+- WEBHOOK_SECRET: random, 32+ chars (letters, digits, - _)
+- WEBHOOK_PATH: random, 24+ chars, different from the secret and the token
+- ALLOWED_USER_IDS: comma-separated numeric Telegram IDs (send /id to the bot to see yours)
+- Render provides the public URL itself.
+
+Limits: 50 MB, 10 min video, 120 s per job, 5 downloads per 10 min per user, one job at a time.
